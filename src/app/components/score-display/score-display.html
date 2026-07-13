@@ -1,0 +1,69 @@
+<div class="score">
+  <h1 class="title">{{ song().title }}</h1>
+
+  <div class="controls no-print">
+    <button class="play-btn" (click)="playSong()" [disabled]="playing()">&#9654; Reproducir</button>
+    <button class="stop-btn" (click)="stopSong()" [disabled]="!playing()">&#9209; Parar</button>
+  </div>
+
+  <div class="staff">
+    @for (row of rows(); track $index) {
+      <div class="row">
+        @for (dn of row; track dn.globalIndex) {
+          <div
+            class="note-block"
+            [class.active]="activeNoteIndex() === dn.globalIndex"
+            [class.rest-block]="isRest(dn.note)">
+
+            <!-- ── Main color bar (stays on the row line) ── -->
+            @if (isPlayable(dn.note)) {
+              <div class="bar-area">
+                <!-- ── Octave 5 thin indicator ABOVE the bar ── -->
+                @if (dn.note.octave === 5) {
+                  <div
+                    class="octave-indicator octave-indicator--high"
+                    [style.background-color]="getColor(dn.note)"
+                    [style.width]="getWidth(dn.note)">
+                  </div>
+                }
+
+                <div
+                  class="bar"
+                  [style.width]="getWidth(dn.note)"
+                  [style.background-color]="getColor(dn.note)"
+                  [class.striped]="isAccidental(dn.note)">
+                </div>
+
+                <!-- ── Octave 3 thin indicator BELOW the bar ── -->
+                @if (dn.note.octave === 3) {
+                  <div
+                    class="octave-indicator octave-indicator--low"
+                    [style.background-color]="getColor(dn.note)"
+                    [style.width]="getWidth(dn.note)">
+                  </div>
+                }
+              </div>
+            } @else {
+              <!-- REST: invisible spacer bar -->
+              <div class="bar rest-bar" [style.width]="getWidth(dn.note)"></div>
+            }
+
+            <!-- ── Note label (oval) — only for playable notes ── -->
+            @if (isPlayable(dn.note)) {
+              <div
+                class="note-oval-wrap"
+                [style.transform]="getCircleTranslate(dn)">
+                <div
+                  class="note-oval"
+                  [class.blanca]="dn.note.duration === 2">
+                  <span>{{ getNoteLabel(dn.note) }}</span>
+                </div>
+              </div>
+            }
+
+          </div>
+        }
+      </div>
+    }
+  </div>
+</div>

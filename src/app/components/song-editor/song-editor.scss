@@ -1,0 +1,356 @@
+.editor {
+  max-width: 800px;
+  margin: 0 auto;
+
+  h2 {
+    margin-bottom: 20px;
+    color: #1565C0;
+  }
+
+  h3 {
+    margin-bottom: 12px;
+    color: #555;
+  }
+
+  .form-section {
+    margin-bottom: 16px;
+
+    label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 4px;
+      color: #555;
+    }
+
+    input[type='text'],
+    input[type='number'] {
+      width: 100%;
+      max-width: 400px;
+      padding: 8px 12px;
+      border: 2px solid #ddd;
+      border-radius: 6px;
+      font-size: 16px;
+
+      &:focus {
+        border-color: #1565C0;
+        outline: none;
+      }
+    }
+
+    input[type='number'] {
+      max-width: 100px;
+    }
+  }
+
+  .form-row {
+    display: flex;
+    gap: 16px;
+
+    .form-section {
+      flex: 1;
+    }
+  }
+
+  .quick-input {
+    background: white;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    margin-bottom: 20px;
+
+    .help-text {
+      font-size: 12px;
+      color: #888;
+      margin-bottom: 8px;
+
+      code {
+        background: #f0f0f0;
+        padding: 1px 4px;
+        border-radius: 3px;
+        font-size: 12px;
+      }
+    }
+
+    textarea {
+      width: 100%;
+      height: 80px;
+      padding: 8px 12px;
+      border: 2px solid #ddd;
+      border-radius: 6px;
+      font-size: 14px;
+      font-family: 'Courier New', monospace;
+      resize: vertical;
+
+      &:focus {
+        border-color: #1565C0;
+        outline: none;
+      }
+    }
+
+    .quick-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 8px;
+
+      button {
+        padding: 8px 20px;
+        background: #1565C0;
+        color: white;
+        border: none;
+        border-radius: 6px;
+        font-size: 14px;
+        cursor: pointer;
+
+        &:hover {
+          background: #0D47A1;
+        }
+
+        &.secondary {
+          background: white;
+          color: #1565C0;
+          border: 1px solid #1565C0;
+
+          &:hover {
+            background: #E3F2FD;
+          }
+        }
+      }
+    }
+  }
+
+  .note-input {
+    background: white;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    margin-bottom: 20px;
+
+    label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: #555;
+      font-size: 14px;
+    }
+
+    .note-buttons,
+    .octave-select,
+    .duration-select {
+      margin-bottom: 12px;
+    }
+
+    .button-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .note-btn {
+      width: 48px;
+      height: 48px;
+      border: 3px solid transparent;
+      border-radius: 50%;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+
+      &.selected {
+        border-color: #333;
+        transform: scale(1.1);
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+      }
+    }
+
+    .octave-select button,
+    .duration-select button {
+      padding: 8px 16px;
+      border: 2px solid #ddd;
+      border-radius: 6px;
+      background: white;
+      font-size: 14px;
+      cursor: pointer;
+
+      &.selected {
+        border-color: #1565C0;
+        background: #E3F2FD;
+        color: #1565C0;
+        font-weight: 600;
+      }
+    }
+
+    .add-btn {
+      display: block;
+      width: 100%;
+      padding: 12px;
+      background: #388E3C;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 600;
+      margin-top: 12px;
+      cursor: pointer;
+
+      &:hover {
+        background: #2E7D32;
+      }
+    }
+
+    .cancel-edit-btn {
+      display: block;
+      width: 100%;
+      padding: 8px;
+      background: white;
+      color: #666;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      font-size: 14px;
+      margin-top: 8px;
+      cursor: pointer;
+    }
+
+    .special-btns {
+      display: flex;
+      gap: 8px;
+      margin-top: 8px;
+
+      .rest-btn, .break-btn {
+        flex: 1;
+        padding: 10px;
+        border: 2px dashed #bbb;
+        border-radius: 8px;
+        background: #fafafa;
+        font-size: 14px;
+        font-weight: 600;
+        color: #666;
+        cursor: pointer;
+
+        &:hover {
+          border-color: #888;
+          background: #f0f0f0;
+        }
+      }
+    }
+  }
+
+  .note-list {
+    margin-bottom: 20px;
+
+    .notes-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .note-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      padding: 6px 8px;
+      background: white;
+      border: 2px solid #eee;
+      border-radius: 8px;
+      min-width: 60px;
+
+      &.editing {
+        border-color: #1565C0;
+        background: #E3F2FD;
+      }
+
+      &.special {
+        border-style: dashed;
+        border-color: #bbb;
+        background: #fafafa;
+        min-width: 40px;
+      }
+    }
+
+    .note-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .note-duration {
+      font-size: 11px;
+      color: #888;
+    }
+
+    .note-actions {
+      display: flex;
+      gap: 2px;
+
+      button {
+        padding: 2px 6px;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+        background: white;
+        font-size: 12px;
+        cursor: pointer;
+
+        &:hover {
+          background: #f0f0f0;
+        }
+
+        &:disabled {
+          opacity: 0.3;
+        }
+
+        &.delete {
+          color: #D32F2F;
+        }
+      }
+    }
+  }
+
+  .preview {
+    background: white;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    margin-bottom: 20px;
+  }
+
+  .form-actions {
+    display: flex;
+    gap: 12px;
+    padding: 20px 0;
+
+    .save-btn {
+      padding: 12px 32px;
+      background: #1565C0;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+
+      &:hover {
+        background: #0D47A1;
+      }
+
+      &:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+      }
+    }
+
+    .cancel-btn {
+      padding: 12px 32px;
+      background: white;
+      color: #666;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+  }
+}

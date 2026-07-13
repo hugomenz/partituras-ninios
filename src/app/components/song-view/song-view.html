@@ -1,0 +1,10 @@
+<div class="song-view">
+  @if (song()) {
+    <div class="toolbar no-print">
+      <button class="back-btn" (click)="goBack()">← Volver</button>
+      <button (click)="editSong()">✏️ Editar</button>
+      <button (click)="printScore()">🖨️ Imprimir</button>
+    </div>
+    <app-score-display [song]="song()!" />
+  }
+</div>

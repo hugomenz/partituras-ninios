@@ -1,0 +1,134 @@
+<div class="editor">
+  <h2>{{ editingId() ? 'Editar' : 'Nueva' }} Partitura</h2>
+
+  <div class="form-section">
+    <label>Título</label>
+    <input type="text" [ngModel]="title()" (ngModelChange)="title.set($event)" placeholder="Nombre de la canción" />
+  </div>
+
+  <div class="form-row">
+    <div class="form-section">
+      <label>Pulsos por línea</label>
+      <input type="number" [ngModel]="beatsPerRow()" (ngModelChange)="beatsPerRow.set($event)" min="4" max="16" />
+    </div>
+    <div class="form-section">
+      <label>Tempo (BPM)</label>
+      <input type="number" [ngModel]="tempo()" (ngModelChange)="tempo.set($event)" min="40" max="200" />
+    </div>
+  </div>
+
+  <!-- Entrada rápida -->
+  <div class="quick-input">
+    <h3>📝 Entrada rápida</h3>
+    <p class="help-text">
+      Notas separadas por espacios. Ej: <code>C D E F G:2</code> ·
+      <code>C5</code> = octava 5 · <code>D:0.5</code> = corchea · <code>Bb</code> = Si bemol ·
+      <code>|</code> separador visual
+    </p>
+    <textarea
+      [ngModel]="quickInputText()"
+      (ngModelChange)="quickInputText.set($event)"
+      placeholder="C D E F G:2 G:2 | F G A B C5:2 C5:2">
+    </textarea>
+    <div class="quick-actions">
+      <button (click)="applyQuickInput()">Aplicar (reemplaza)</button>
+      <button class="secondary" (click)="appendQuickInput()">Añadir al final</button>
+    </div>
+  </div>
+
+  <!-- Entrada nota a nota -->
+  <div class="note-input">
+    <h3>{{ editingNoteIndex() !== null ? '✏️ Editar nota #' + (editingNoteIndex()! + 1) : '🎵 Añadir nota' }}</h3>
+
+    <div class="note-buttons">
+      <label>Nota</label>
+      <div class="button-group">
+        @for (name of noteNames; track name) {
+          <button
+            class="note-btn"
+            [class.selected]="currentNote() === name"
+            [style.background-color]="getNoteColor(name)"
+            [style.color]="noteUseDarkText(name) ? '#222' : 'white'"
+            (click)="currentNote.set(name)">
+            {{ name }}
+          </button>
+        }
+      </div>
+    </div>
+
+    <div class="octave-select">
+      <label>Octava</label>
+      <div class="button-group">
+        <button [class.selected]="currentOctave() === 3" (click)="currentOctave.set(3)">3 (Baja ▼)</button>
+        <button [class.selected]="currentOctave() === 4" (click)="currentOctave.set(4)">4 (Central)</button>
+        <button [class.selected]="currentOctave() === 5" (click)="currentOctave.set(5)">5 (Alta ▲)</button>
+      </div>
+    </div>
+
+    <div class="duration-select">
+      <label>Duración</label>
+      <div class="button-group">
+        @for (dur of durations; track dur.value) {
+          <button
+            [class.selected]="currentDuration() === dur.value"
+            (click)="currentDuration.set(dur.value)">
+            {{ dur.label }}
+          </button>
+        }
+      </div>
+    </div>
+
+    <button class="add-btn" (click)="addNote()">
+      {{ editingNoteIndex() !== null ? '✓ Actualizar nota' : '+ Añadir nota' }}
+    </button>
+    <div class="special-btns">
+      <button class="rest-btn" (click)="addRest()" title="Añadir silencio">𝄾 Silencio</button>
+      <button class="break-btn" (click)="addBreak()" title="Forzar salto de línea">⏎ Salto de línea</button>
+    </div>
+    @if (editingNoteIndex() !== null) {
+      <button class="cancel-edit-btn" (click)="editingNoteIndex.set(null)">Cancelar edición</button>
+    }
+  </div>
+
+  <!-- Lista de notas -->
+  @if (notes().length > 0) {
+    <div class="note-list">
+      <h3>Notas ({{ notes().length }})</h3>
+      <div class="notes-grid">
+        @for (note of notes(); track $index) {
+          <div class="note-item" [class.editing]="editingNoteIndex() === $index" [class.special]="isSpecial(note)">
+            <span class="note-badge"
+              [style.background-color]="getNoteColor(note.note)"
+              [style.color]="noteUseDarkText(note.note) ? '#222' : 'white'">
+              {{ getNoteLabel(note) }}
+            </span>
+            @if (!isSpecial(note)) {
+              <span class="note-duration">{{ getDurationLabel(note.duration) }}</span>
+            }
+            <div class="note-actions">
+              <button title="Mover izquierda" (click)="moveNote($index, -1)" [disabled]="$index === 0">←</button>
+              @if (!isSpecial(note)) {
+                <button title="Editar" (click)="editNote($index)">✏️</button>
+              }
+              <button title="Mover derecha" (click)="moveNote($index, 1)" [disabled]="$index === notes().length - 1">→</button>
+              <button title="Eliminar" (click)="removeNote($index)" class="delete">✕</button>
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+  }
+
+  <!-- Vista previa -->
+  @if (notes().length > 0) {
+    <div class="preview">
+      <h3>Vista previa</h3>
+      <app-score-display [song]="previewSong()" />
+    </div>
+  }
+
+  <div class="form-actions">
+    <button class="save-btn" (click)="save()" [disabled]="notes().length === 0">💾 Guardar</button>
+    <button class="cancel-btn" (click)="cancel()">Cancelar</button>
+  </div>
+</div>

@@ -1,0 +1,45 @@
+.app-shell {
+  min-height: 100vh;
+}
+
+header {
+  background: linear-gradient(135deg, #1565C0, #7B1FA2);
+  color: white;
+  padding: 12px 24px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+
+  .header-content {
+    max-width: 960px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+  }
+
+  .logo {
+    color: white;
+    text-decoration: none;
+    font-size: 20px;
+    font-weight: 700;
+
+    &:hover {
+      opacity: 0.9;
+    }
+  }
+}
+
+main {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 20px;
+  width: 100%;
+}
+
+@media print {
+  header { display: none !important; }
+
+  main {
+    max-width: 100%;
+    padding: 0;
+    margin: 0;
+  }
+}

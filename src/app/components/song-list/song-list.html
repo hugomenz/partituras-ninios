@@ -1,0 +1,124 @@
+<div class="song-list">
+  <h1>🎹 Partituras de Laia</h1>
+
+  <button class="create-btn" (click)="createNew()">+ Nueva Partitura</button>
+
+  <!-- ── New group form ── -->
+  <div class="new-group-form">
+    <input
+      type="text"
+      placeholder="Nombre del nuevo grupo..."
+      [value]="newGroupName()"
+      (input)="newGroupName.set($any($event.target).value)"
+      (keyup.enter)="createGroup()">
+    <button (click)="createGroup()" [disabled]="!newGroupName().trim()">+ Grupo</button>
+  </div>
+
+  @if (songService.songs().length === 0) {
+    <div class="empty">
+      <p>No hay partituras todavía.</p>
+      <p>¡Crea tu primera partitura!</p>
+    </div>
+  }
+
+  <!-- ── Groups ── -->
+  @for (group of songService.groups(); track group.id) {
+    <div class="group"
+      (dragover)="onDragOver($event)"
+      (drop)="onDrop($event, group.id)">
+
+      <div class="group-header" (click)="toggleGroup(group.id)">
+        <span class="chevron" [class.expanded]="isExpanded(group.id)">▶</span>
+        <h2>{{ group.name }}</h2>
+        <span class="group-count">{{ songService.groupSongs(group.id).length }}</span>
+        <div class="group-actions" (click)="$event.stopPropagation()">
+          <button class="group-btn" (click)="renameGroup(group)" title="Renombrar">✏️</button>
+          <button class="group-btn delete" (click)="deleteGroup(group)" title="Eliminar grupo">🗑️</button>
+        </div>
+      </div>
+
+      @if (isExpanded(group.id)) {
+        <div class="group-songs">
+          @for (song of songService.groupSongs(group.id); track song.id) {
+            <div class="song-card"
+              draggable="true"
+              (dragstart)="onDragStart($event, song.id, group.id)">
+              <div class="song-card-header">
+                <h3>{{ song.title }}</h3>
+                <span class="drag-handle" title="Arrastra para mover">⠿</span>
+              </div>
+              <p class="song-meta">{{ song.notes.length }} notas · {{ song.tempo }} BPM</p>
+              <div class="preview-notes">
+                @for (note of getPreviewNotes(song.notes); track $index) {
+                  <span class="mini-note"
+                    [style.background-color]="getNoteColor(note)"
+                    [style.color]="note.note === 'A' || note.note === 'Ab' ? '#333' : '#fff'">
+                    {{ note.note }}
+                  </span>
+                }
+                @if (song.notes.length > 16) {
+                  <span class="more">+{{ song.notes.length - 16 }} más</span>
+                }
+              </div>
+              <div class="song-actions">
+                <button (click)="viewSong(song.id)">👁️ Ver</button>
+                <button (click)="editSong(song.id)">✏️ Editar</button>
+                <button class="delete-btn" (click)="deleteSong(song.id)">🗑️</button>
+              </div>
+            </div>
+          }
+          @if (songService.groupSongs(group.id).length === 0) {
+            <div class="empty-group">Arrastra canciones aquí</div>
+          }
+        </div>
+      }
+    </div>
+  }
+
+  <!-- ── Ungrouped songs ── -->
+  @if (songService.ungroupedSongs().length > 0) {
+    <div class="group ungrouped"
+      (dragover)="onDragOver($event)"
+      (drop)="onDrop($event, null)">
+
+      <div class="group-header" (click)="toggleGroup('__ungrouped__')">
+        <span class="chevron" [class.expanded]="isExpanded('__ungrouped__')">▶</span>
+        <h2>Sin grupo</h2>
+        <span class="group-count">{{ songService.ungroupedSongs().length }}</span>
+      </div>
+
+      @if (isExpanded('__ungrouped__')) {
+        <div class="group-songs">
+          @for (song of songService.ungroupedSongs(); track song.id) {
+            <div class="song-card"
+              draggable="true"
+              (dragstart)="onDragStart($event, song.id, null)">
+              <div class="song-card-header">
+                <h3>{{ song.title }}</h3>
+                <span class="drag-handle" title="Arrastra para mover">⠿</span>
+              </div>
+              <p class="song-meta">{{ song.notes.length }} notas · {{ song.tempo }} BPM</p>
+              <div class="preview-notes">
+                @for (note of getPreviewNotes(song.notes); track $index) {
+                  <span class="mini-note"
+                    [style.background-color]="getNoteColor(note)"
+                    [style.color]="note.note === 'A' || note.note === 'Ab' ? '#333' : '#fff'">
+                    {{ note.note }}
+                  </span>
+                }
+                @if (song.notes.length > 16) {
+                  <span class="more">+{{ song.notes.length - 16 }} más</span>
+                }
+              </div>
+              <div class="song-actions">
+                <button (click)="viewSong(song.id)">👁️ Ver</button>
+                <button (click)="editSong(song.id)">✏️ Editar</button>
+                <button class="delete-btn" (click)="deleteSong(song.id)">🗑️</button>
+              </div>
+            </div>
+          }
+        </div>
+      }
+    </div>
+  }
+</div>

@@ -1,0 +1,193 @@
+:host {
+  display: block;
+}
+
+.score {
+  padding: 24px;
+  background: white;
+  border-radius: 12px;
+}
+
+.title {
+  text-align: center;
+  color: #333;
+  font-family: 'Georgia', serif;
+  font-size: 28px;
+  margin-bottom: 24px;
+}
+
+.controls {
+  text-align: center;
+  margin-bottom: 24px;
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+
+  button {
+    padding: 8px 24px;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+
+    &.play-btn {
+      background: #388E3C;
+      color: white;
+      &:hover:not(:disabled) { background: #2E7D32; }
+    }
+
+    &.stop-btn {
+      background: #D32F2F;
+      color: white;
+      &:hover:not(:disabled) { background: #B71C1C; }
+    }
+
+    &:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+  }
+}
+
+// ── Staff & Rows ────────────────────────────────────────────────
+.staff {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0 auto;
+  width: 100%;
+  max-width: 960px;
+}
+
+.row {
+  display: flex;
+  align-items: flex-end;     // bars align at bottom; octave-5 hats grow upward
+  gap: 6px;
+  flex-wrap: wrap;
+  justify-content: flex-start;   // notes aligned to left
+  padding-bottom: 50px;
+  padding-top: 12px;        // room for octave-5 indicators
+  width: 100%;
+}
+
+// ── Note block (one per note) ───────────────────────────────────
+.note-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  &.active {
+    .bar        { box-shadow: 0 4px 12px rgba(0,0,0,0.35); filter: brightness(1.15); }
+    .note-oval  { box-shadow: 0 2px 8px rgba(0,0,0,0.4); }
+  }
+}
+
+// ── Rest block ──────────────────────────────────────────────────
+.rest-block .rest-bar {
+  background: transparent;
+  border: 2px dashed #ccc;
+  border-radius: 4px;
+}
+
+// ── Octave thin-rectangle indicators ────────────────────────────
+.octave-indicator {
+  height: 6px;
+  border-radius: 3px;
+  min-width: 36px;
+  opacity: 0.85;
+  flex-shrink: 0;
+
+  &--high { margin-bottom: 3px; }   // above the bar
+  &--low  { margin-top: 3px; }      // below the bar
+}
+
+// ── Bar area — wraps octave indicators + bar, keeps alignment ──
+.bar-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+// ── Main color bar (position is fixed per row) ──────────────────
+.bar {
+  position: relative;
+  height: 28px;
+  border-radius: 4px;
+  min-width: 36px;
+  overflow: hidden;
+  transition: box-shadow 0.15s, filter 0.15s;
+
+  &.striped::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      90deg,
+      transparent        0px,
+      transparent        5px,
+      rgba(0,0,0,0.3)    5px,
+      rgba(0,0,0,0.3)    9px
+    );
+  }
+}
+
+// ── Wrapper that receives the vertical pitch-shift translateY ───
+.note-oval-wrap {
+  // translateY applied via [style.transform]
+  transition: transform 0.15s;
+}
+
+// ── Note label — oval (whole-note shape) ────────────────────────
+.note-oval {
+  width: 36px;
+  height: 26px;
+  border-radius: 50%;          // ellipse from the unequal w×h
+  background: #222;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 20px;            // generous gap below bar so pitch-shifted ovals stay clear
+  color: white;
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: -0.5px;
+  transition: box-shadow 0.15s;
+  // Slight tilt like a real whole note
+  transform: rotate(-12deg);
+
+  // Blanca (half note): white oval with black border and black text
+  &.blanca {
+    background: white;
+    border: 2px solid #222;
+    color: #222;
+  }
+
+  // Negra & corchea: solid black oval, white text (default)
+}
+
+// ── Print ───────────────────────────────────────────────────────
+@media print {
+  :host {
+    width: 100%;
+  }
+
+  .score {
+    padding: 0;
+    margin: 0 auto;
+    box-shadow: none;
+    max-width: 100%;
+  }
+
+  .controls { display: none !important; }
+  .title    { font-size: 24px; }
+
+  .row {
+    padding-bottom: 40px;
+  }
+
+  .note-block.active {
+    .bar, .note-oval { box-shadow: none; filter: none; }
+  }
+}
