@@ -5017,22 +5017,7 @@
           "duration": 1
         },
         {
-          "note": "D",
-          "octave": 4,
-          "duration": 1
-        },
-        {
-          "note": "D",
-          "octave": 4,
-          "duration": 1
-        },
-        {
-          "note": "G",
-          "octave": 4,
-          "duration": 1
-        },
-        {
-          "note": "D",
+          "note": "C",
           "octave": 5,
           "duration": 1
         },
@@ -5057,8 +5042,23 @@
           "duration": 1
         },
         {
-          "note": "E",
+          "note": "G",
           "octave": 4,
+          "duration": 1
+        },
+        {
+          "note": "D",
+          "octave": 5,
+          "duration": 1
+        },
+        {
+          "note": "D",
+          "octave": 4,
+          "duration": 1
+        },
+        {
+          "note": "D",
+          "octave": 5,
           "duration": 1
         }
       ],
